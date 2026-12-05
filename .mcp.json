@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "gtmmaxing": {
+      "type": "http",
+      "url": "https://gtmmaxing.com/mcp"
+    }
+  }
+}

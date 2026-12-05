@@ -1,0 +1,8 @@
+{
+  "name": "gtmmaxing",
+  "owner": { "name": "GTMMAXING" },
+  "description": "Install the GTMMAXING skill and remote MCP connector for Claude Code.",
+  "plugins": [
+    { "name": "gtmmaxing", "source": "./" }
+  ]
+}
