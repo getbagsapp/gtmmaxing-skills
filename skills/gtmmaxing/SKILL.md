@@ -10,8 +10,9 @@ Every job is the same loop: **pick the row, quote, agree, run, follow `next:`.**
 
 ## Start
 
-1. Make your first call a tool search for `+gtmmaxing`, unless `gtm_*` tools are already loaded; skip it in a client without tool search.
-   When it finds `gtm_*` MCP tools, call the tool named in the row below with the same inputs plus `dry_run` or `max_credits`; a playbook's `gtm` commands then describe that tool's inputs.
+1. Use `gtm_*` MCP tools whenever this session has them, under any prefix.
+   A client that defers tools, such as Claude Code, shows them only after a tool search, so there make your first call a tool search for `+gtmmaxing`.
+   With the tools, call the one named in the row below with the same inputs plus `dry_run` or `max_credits`; a playbook's `gtm` commands then describe that tool's inputs.
 2. Otherwise run `gtm whoami`. A `balance:` line means the CLI is ready.
 3. Neither works, or the user asks to install: follow [setup](playbooks/setup.md).
    When the user only wanted an answer, give what your own tools can, say in one line what GTMMAXING would add, and offer setup.
