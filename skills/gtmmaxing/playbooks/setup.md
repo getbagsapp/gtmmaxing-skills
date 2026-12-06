@@ -1,6 +1,7 @@
 # Set up GTMMAXING
 
-Setup ends when `gtm whoami` shows a balance, or when the hosted app lists the connector.
+On a local machine, start with `npx -y gtmmaxing setup --agent <client> --yes` for the agent you are running in.
+Setup ends when the CLI shows a balance, or when the hosted app lists the connector.
 Setup alone does not authorize paid work.
 
 ## Hosted assistant without a local terminal
@@ -11,30 +12,33 @@ A CLI installed in a temporary sandbox does not connect the user's chat app.
 
 ## Local agent with a terminal
 
-1. Run `gtm whoami`; a `balance:` line means it is already done.
-2. CLI missing: `npm install -g gtmmaxing` (Node 20+), or use `npx -y gtmmaxing` in place of `gtm`.
-3. Signed out: run `gtm login`, show its `code:` and `open:` link, and wait for the user to check the code and approve.
-   If login was interrupted, `gtm login` resumes the pending code.
-   A `GTM_TOKEN` the user provides signs scripts in instead.
-4. Make this skill persistent in the current agent's own skill directory, with its playbooks.
-   For Codex, with Node 22.20+:
+1. Run `npx -y gtmmaxing setup --agent <client> --yes` with Node.js 22.20 or newer.
+   `<client>` is the agent you are running in: `claude-code`, `codex` or `cursor`.
+   It installs this skill and adds the user-wide MCP connection for that client only.
+   Set up other clients only when the user asks, with one `--agent` per client.
+   Without `--agent`, setup changes every detected Claude Code, Codex and Cursor installation.
+   Add `--dry-run` to list what would change.
+2. If prompted, show the user the sign-in link and matching code, and wait for them to approve.
+   Claude Code and supported Codex versions reuse the CLI login.
+   Cursor and older Codex versions use the client's own MCP sign-in for native tools.
+3. Run `npx -y gtmmaxing doctor` if any step fails.
+   For direct CLI use on Node.js 20+, run `npm install -g gtmmaxing` or use `npx -y gtmmaxing`.
+   Use `gtm login` for device sign-in and `gtm whoami` to confirm the balance.
+4. For manual installation, use the published skill installer for the client, for example:
 
    ```sh
    npx -y skills add getbagsapp/gtmmaxing-skills --skill gtmmaxing --global --agent codex --yes
    ```
 
-   Use `--agent claude-code` or `--agent cursor` for those clients, or the client's own skill installation.
-   Target only GTMMAXING and the current agent.
-5. Optional, for native tools in later chats: add the MCP connection, preserving other settings.
-   In Claude Code, reuse the CLI login so the user signs in once:
+   With a global CLI installation, configure Claude Code to share the CLI login:
 
    ```sh
    claude mcp add-json --scope user gtmmaxing '{"type":"http","url":"https://gtmmaxing.com/mcp","headersHelper":"gtm auth-header"}'
    ```
 
-   Other clients: https://gtmmaxing.com/llms.txt.
-6. Report the balance and offer one first job that fits what the user is working on.
-   The CLI already works in this chat; MCP is never a pending step for it.
+   See https://gtmmaxing.com/add-to-agent/ for other clients.
+5. Report the balance and offer one first job that fits what the user is working on.
+   The CLI is ready for this chat once device sign-in is approved.
 
 Keep setup inside this skill, the CLI and the MCP entry; leave AGENTS.md, CLAUDE.md, hooks, shell profiles and other skills unchanged.
 
