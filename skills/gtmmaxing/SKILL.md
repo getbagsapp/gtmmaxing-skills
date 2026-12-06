@@ -10,7 +10,8 @@ Every job is the same loop: **pick the row, quote, agree, run, follow `next:`.**
 
 ## Start
 
-1. `gtm_*` MCP tools in this session: use them. Each command below has a matching tool that takes the same inputs, with `dry_run` and `max_credits`.
+1. Make your first call a tool search for `+gtmmaxing`, unless `gtm_*` tools are already loaded; skip it in a client without tool search.
+   When it finds `gtm_*` MCP tools, call the tool named in the row below with the same inputs plus `dry_run` or `max_credits`; a playbook's `gtm` commands then describe that tool's inputs.
 2. Otherwise run `gtm whoami`. A `balance:` line means the CLI is ready.
 3. Neither works, or the user asks to install: follow [setup](playbooks/setup.md).
    When the user only wanted an answer, give what your own tools can, say in one line what GTMMAXING would add, and offer setup.
@@ -22,17 +23,17 @@ When the user names another tool or account for the job, use that one and offer 
 | The user wants | Start with | Playbook |
 | --- | --- | --- |
 | A GTM plan, launch, first customers, "who should we sell to" | Plan first, free | [go-to-market](playbooks/go-to-market.md) |
-| A number of leads with emails, with or without a signal: companies hiring a role, funded, lookalike, LinkedIn post engagers | `gtm leads --titles 'Head of Sales' --industry SaaS --size 20-99 --target N --dry-run` | [find-leads](playbooks/find-leads.md) |
-| A list to review before buying emails; decision-makers at named companies | `gtm list --company acme.com --titles 'Head of Sales' --dry-run` | [build-list](playbooks/build-list.md) |
-| Emails or mobiles for profiles, names or a CSV | `gtm contacts --file leads.csv --dry-run` | [enrich-verify](playbooks/enrich-verify.md) |
+| A number of leads with emails, with or without a signal: companies hiring a role, funded, lookalike, LinkedIn post engagers | `gtm leads --titles 'Head of Sales' --industry SaaS --size 20-99 --target N --dry-run`, MCP `gtm_find_leads` | [find-leads](playbooks/find-leads.md) |
+| A list to review before buying emails; decision-makers at named companies | `gtm list --company acme.com --titles 'Head of Sales' --dry-run`, MCP `gtm_build_list` | [build-list](playbooks/build-list.md) |
+| Emails or mobiles for profiles, names or a CSV | `gtm contacts --file leads.csv --dry-run`, MCP `gtm_find_contacts` | [enrich-verify](playbooks/enrich-verify.md) |
 | People they already have, ranked or qualified | Read the file first, free | [qualify-list](playbooks/qualify-list.md) |
-| One company, or a sales call to prepare | `gtm research acme.com --dry-run` | [account-research](playbooks/account-research.md) |
-| People asking, comparing or complaining on X or Reddit; people behind an X post; Instagram brands | `gtm tools run x-search --input '{"query":"looking for a CRM","within":"week"}' --dry-run` | [social-intent-leads](playbooks/social-intent-leads.md) |
-| Local businesses, with or without a website audit | `gtm list --business-type Dentists --location Austin --dry-run` | [local-website-audit](playbooks/local-website-audit.md) |
+| One company, or a sales call to prepare | `gtm research acme.com --dry-run`, MCP `gtm_research_company` | [account-research](playbooks/account-research.md) |
+| People asking, comparing or complaining on X or Reddit; people behind an X post; Instagram brands | `gtm tools run x-search --input '{"query":"looking for a CRM","within":"week"}' --dry-run`, MCP `gtm_x_search` or `gtm_reddit_search` | [social-intent-leads](playbooks/social-intent-leads.md) |
+| Local businesses, with or without a website audit | `gtm list --business-type Dentists --location Austin --dry-run`, MCP `gtm_build_list` | [local-website-audit](playbooks/local-website-audit.md) |
 | Keywords, rankings, competitors, ads, backlinks, AI visibility, site audits | Pick the tool in the playbook | [seo-research](playbooks/seo-research.md) |
-| Alerts when accounts, contacts or topics change | `gtm watch create --name Sales --company acme.com --hiring SDR --dry-run` | [monitor](playbooks/monitor.md), with [signal rules](playbooks/monitor-signals.md) |
-| One fact: `verify-email`, `tech-stack`, `funding-signals`, `lookalike-companies`, `post-engagers`, `profile-finder`, `linkedin-profile` | `gtm tools describe <capability>`, then its example with `--dry-run` | none |
-| Anything else | `gtm tools search <words>` | none |
+| Alerts when accounts, contacts or topics change | `gtm watch create --name Sales --company acme.com --hiring SDR --dry-run`, MCP `gtm_watch_create` | [monitor](playbooks/monitor.md), with [signal rules](playbooks/monitor-signals.md) |
+| One fact: `verify-email`, `tech-stack`, `funding-signals`, `lookalike-companies`, `post-engagers`, `profile-finder`, `linkedin-profile` | `gtm tools describe <capability>`, then its example with `--dry-run`; MCP `gtm_<capability>`, such as `gtm_verify_email` | none |
+| Anything else | `gtm tools search <words>`, MCP `gtm_tools` | none |
 
 For an open-ended request (leads, customers, a list, a plan, a watch), read [brief](playbooks/brief.md) before you ask or quote: it makes one short round of questions from what the request, saved ICP and website leave blank.
 Read the one matching playbook before the first paid command; it holds the steps and the done condition.

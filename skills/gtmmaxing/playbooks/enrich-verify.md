@@ -4,6 +4,7 @@ A CSV or list of LinkedIn profiles in, a CSV of work emails out, in one command.
 Finding an email already includes the live mailbox check, so every returned email has been checked.
 `--verify` adds an optional extra recheck for extra credits per email; include it only when the user asks for a recheck.
 The CLI reads the profile column, drops duplicates, and runs the file in batches that share one `--max-credits` budget, so the file can be any length.
+With `gtm_*` MCP tools, read the profiles from the file and call `gtm_find_contacts` with them as `people`, first with `dry_run`, then with `max_credits`; the steps below are the same.
 
 1. Quote the file:
 
